@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frost dates and the planting calendar | The First Bed</title>
+  <meta name="description" content="Understand frost probabilities, soil temperature, spring and fall planting windows, and how to verify a planting calendar.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">1B</span> The First Bed</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="start-here.html">Start here</a>
+        <a href="frost-dates.html" aria-current="page">Frost dates</a>
+        <a href="bed-planning.html">Beds</a>
+        <a href="pests.html">Pests</a>
+        <a href="ai-verification.html">AI check</a>
+        <a href="journal.html">Journal</a>
+        <a href="printables.html">Printables</a>
+        <a href="sources.html">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="breadcrumbs"><a href="index.html">Home</a> / Frost dates</div>
+        <p class="eyebrow">Chapter 2</p>
+        <h1>The calendar is a risk map.</h1>
+        <p class="lede">A last-frost date is not a promise. It is a probability based on the past. Once you understand that, you can plan for risk instead of guessing.</p>
+      </div>
+    </div>
+
+    <article class="wrap prose">
+      <h2>Frost, freeze, and hard freeze</h2>
+      <p>A frost can form when the air temperature is above 32 F. On a clear, calm night, the surface of a leaf can be colder than the air measured five feet above the ground. The National Weather Service often uses 36 F as a frost threshold for planning, while a freeze is 32 F or below, and a hard freeze is around 28 F or below for a sustained period.</p>
+      <p>That is why two sources may give different last-frost dates. One may report the average last 32 F freeze, another the average last 36 F frost, and another a probability-based date. Ask what the number means before you build a calendar on it.</p>
+
+      <div class="callout tomato">
+        <p><strong>Common confusion:</strong> the USDA hardiness zone is based on average annual minimum winter temperatures. It is for perennial survival, not annual planting dates. Use local frost dates and a state extension planting calendar for vegetables.</p>
+      </div>
+
+      <h2>Find four local numbers</h2>
+      <ul>
+        <li>Average last spring frost.</li>
+        <li>A conservative last spring frost, often the 10% risk date or about 10 to 14 days later.</li>
+        <li>Average first fall frost.</li>
+        <li>A conservative first fall frost, often about 10 to 14 days earlier.</li>
+      </ul>
+      <p>Use the averages for planning and the conservative dates for tender crops. Then check the actual forecast before planting. The calendar is a draft; the forecast is the edit.</p>
+
+      <h2>Cool-season and warm-season crops</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Group</th><th>Examples</th><th>What they need</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cool-season</td>
+              <td>Lettuce, spinach, kale, chard, broccoli, cabbage, radish, carrot, beet, pea, onion</td>
+              <td>Cool soil, light frost tolerance, spring and fall windows. Many bolt or turn bitter in heat.</td>
+            </tr>
+            <tr>
+              <td>Warm-season</td>
+              <td>Tomato, pepper, eggplant, cucumber, squash, bean, corn, basil</td>
+              <td>Soil at least 60 F, no frost, warm nights. Cold soil invites rot and stunting.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Spring calendar math</h2>
+      <p>Suppose your average last spring frost is May 10. Peas, spinach, lettuce, radishes, and kale can be sown or transplanted about four to six weeks before that, when the soil can be worked. Carrots, beets, chard, and broccoli go two to four weeks before. Tomatoes go one to two weeks after, when soil is at least 60 F. Peppers and eggplant go two to four weeks after. Cucumbers, squash, beans, and corn are direct-sown one to two weeks after, when the soil is reliably warm.</p>
+      <p>These are typical ranges. Your state extension calendar may shift them. Start there, then use a soil thermometer.</p>
+
+      <h2>Fall calendar math</h2>
+      <p>Fall is spring in reverse. Count backward from the first fall frost. Lettuce may need 30 to 60 days, so a late-July sowing can give baby leaves in early September. Kale and other brassicas often taste sweeter after light frost. Carrots and beets can be sown in late summer. Radishes are fast enough to fit in many gaps. Heat at sowing time is the main challenge; shade the soil and keep it moist.</p>
+
+      <h2>Soil temperature matters</h2>
+      <p>Measure at 2 inches deep for seeds and 4 to 6 inches for transplants. Take readings on three consecutive mornings, ideally between 10 a.m. and noon. Do not measure the surface on a sunny afternoon.</p>
+      <ul>
+        <li>Cool-season crops often germinate or transplant at 40 to 60 F, depending on the crop.</li>
+        <li>Warm-season crops generally want 60 F or warmer, with 65 to 75 F better for germination.</li>
+        <li>Cold, wet soil plus seed equals rot. Wait.</li>
+      </ul>
+
+      <h2>Use the frost-date helper</h2>
+      <p>The project includes a small, tested command-line tool that does the arithmetic. It does not know your microclimate or the forecast.</p>
+      <pre><code>node tools/frost-date.js --last-frost 2026-05-10 --crop tomato
+node tools/frost-date.js --last-frost 2026-05-10 --first-frost 2026-10-05 --crop lettuce
+node tools/frost-date.js --list</code></pre>
+      <p>The output gives a spring window and, for cool-season crops, a fall window. Treat it as a first draft. Check the dates against your state extension planting guide and a soil thermometer.</p>
+
+      <h2>A sample calendar shape</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Crop</th><th>Indoor start</th><th>Outdoor window</th><th>Harvest</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Spinach</td><td>Not needed</td><td>Late March to mid-April</td><td>May</td></tr>
+            <tr><td>Lettuce</td><td>Late February to early March</td><td>Early April to early May</td><td>May to June</td></tr>
+            <tr><td>Tomato</td><td>Mid-March to early April</td><td>Mid-to-late May</td><td>July to September</td></tr>
+            <tr><td>Bean</td><td>Not needed</td><td>Late May to early June</td><td>July to September</td></tr>
+            <tr><td>Kale</td><td>Early to mid-June</td><td>Mid-July to early August</td><td>September to November</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note">Example only. Adjust every date to your local extension guide and your own frost dates.</p>
+
+      <h2>Succession planting</h2>
+      <p>Do not plant all the radishes on one day. Sow small patches every two to three weeks. Follow early lettuce with beans. Follow peas with a fall crop of carrots or kale. Pick two fast crops and one gap to fill. Write the dates in the <a href="printables/planting-calendar.html">printable calendar</a>.</p>
+
+      <h2>Frost protection that helps</h2>
+      <ul>
+        <li>Row cover or floating fabric can protect a few degrees. Use hoops to keep it off the leaves.</li>
+        <li>Buckets, cloches, or milk jugs with the bottom cut out protect individual plants. Vent them during the day.</li>
+        <li>Water the soil before a frost. Wet soil holds more heat than dry soil.</li>
+        <li>Move containers into a garage or porch if you can.</li>
+        <li>Harvest what you can before a hard freeze. Green tomatoes can ripen indoors.</li>
+      </ul>
+
+      <h2>Check local sources</h2>
+      <p>Start with your state extension planting calendar and a local weather source. Good examples include the <a href="https://extension.umd.edu/resource/vegetable-planting-calendar">University of Maryland Extension vegetable planting calendar</a>, the <a href="https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-186-w.html">Purdue Indiana Vegetable Planting Calendar</a>, and the <a href="https://gardening.ces.ncsu.edu/weather-2-2/managing-frost-and-freeze-in-the-garden">NC State Extension frost and freeze guide</a>. See the <a href="sources.html">source shelf</a> for more.</p>
+
+      <p>Full chapter: <a href="../docs/02-frost-dates-and-planting-calendar.md">Frost Dates and the Planting Calendar (Markdown)</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>The First Bed</strong> is an educational manual by Asdale Dynamics, LLC. Copyright (c) 2026 Asdale Dynamics, LLC. Licensed under the MIT License.</p>
+      <div class="footer-links">
+        <a href="../docs/index.md">Markdown manual</a>
+        <a href="sources.html">Source shelf</a>
+        <a href="printables.html">Printables</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

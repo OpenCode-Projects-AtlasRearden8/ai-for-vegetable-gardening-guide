@@ -1,0 +1,16 @@
+{
+  "name": "the-first-bed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A warm, plain-English beginner manual for AI-assisted backyard vegetable gardening.",
+  "license": "MIT",
+  "author": "Asdale Dynamics, LLC",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test",
+    "frost": "node tools/frost-date.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
